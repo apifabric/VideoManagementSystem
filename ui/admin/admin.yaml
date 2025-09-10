@@ -1,0 +1,381 @@
+about:
+  date: September 10, 2025 17:51:03
+  recent_changes: works with modified safrs-react-admin
+  version: 0.0.0
+api_root: '{http_type}://{swagger_host}:{port}/{api}'
+authentication: '{system-default}'
+info:
+  number_relationships: 16
+  number_tables: 12
+info_toggle_checked: true
+resources:
+  Category:
+    attributes:
+    - label: ' name*'
+      name: name
+      search: true
+      sort: true
+    - name: description
+    - name: id
+    description: A class representing a category, including name and description.
+    info_list: A class representing a category, including name and description.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - category_id
+      name: VideoList
+      resource: Video
+    type: Category
+    user_key: name
+  Comment:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: user_id
+    - name: video_id
+    - name: content
+    - name: timestamp
+      type: DATETIME
+    description: A class representing user comments on videos.
+    info_list: A class representing user comments on videos.
+    tab_groups:
+    - direction: toone
+      fks:
+      - user_id
+      name: user
+      resource: User
+    - direction: toone
+      fks:
+      - video_id
+      name: video
+      resource: Video
+    type: Comment
+    user_key: id
+  History:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: user_id
+    - name: video_id
+    - name: last_watched
+      type: DATETIME
+    description: A class representing the watch history of users.
+    info_list: A class representing the watch history of users.
+    tab_groups:
+    - direction: toone
+      fks:
+      - user_id
+      name: user
+      resource: User
+    - direction: toone
+      fks:
+      - video_id
+      name: video
+      resource: Video
+    type: History
+    user_key: id
+  Playlist:
+    attributes:
+    - label: ' name*'
+      name: name
+      search: true
+      sort: true
+    - name: user_id
+    - name: creation_date
+      type: DATE
+    - name: id
+    description: A class representing user-created playlists.
+    info_list: A class representing user-created playlists.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - playlist_id
+      name: PlaylistVideoList
+      resource: PlaylistVideo
+    - direction: toone
+      fks:
+      - user_id
+      name: user
+      resource: User
+    type: Playlist
+    user_key: name
+  PlaylistVideo:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: playlist_id
+    - name: video_id
+    description: A class representing the association of videos within playlists.
+    info_list: A class representing the association of videos within playlists.
+    tab_groups:
+    - direction: toone
+      fks:
+      - playlist_id
+      name: playlist
+      resource: Playlist
+    - direction: toone
+      fks:
+      - video_id
+      name: video
+      resource: Video
+    type: PlaylistVideo
+    user_key: id
+  Reaction:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: user_id
+    - name: video_id
+    - name: Type
+    - name: timestamp
+      type: DATETIME
+    description: A class representing user reactions to videos (like, dislike).
+    info_list: A class representing user reactions to videos (like, dislike).
+    tab_groups:
+    - direction: toone
+      fks:
+      - user_id
+      name: user
+      resource: User
+    - direction: toone
+      fks:
+      - video_id
+      name: video
+      resource: Video
+    type: Reaction
+    user_key: id
+  Resolution:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: video_id
+    - name: quality
+    description: A class representing available resolutions for a video.
+    info_list: A class representing available resolutions for a video.
+    tab_groups:
+    - direction: toone
+      fks:
+      - video_id
+      name: video
+      resource: Video
+    type: Resolution
+    user_key: id
+  Subscription:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: subscribed_to_id
+    - name: subscriber_id
+    - name: subscribe_date
+      type: DATE
+    description: A class representing the relationship wherein users subscribe to
+      other users.
+    info_list: A class representing the relationship wherein users subscribe to other
+      users.
+    tab_groups:
+    - direction: toone
+      fks:
+      - subscribed_to_id
+      name: subscribed_to
+      resource: User
+    - direction: toone
+      fks:
+      - subscriber_id
+      name: subscriber
+      resource: User
+    type: Subscription
+    user_key: id
+  Tag:
+    attributes:
+    - label: ' name*'
+      name: name
+      search: true
+      sort: true
+    - name: id
+    description: A class representing tags that can be associated with videos.
+    info_list: A class representing tags that can be associated with videos.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - tag_id
+      name: VideoTagList
+      resource: VideoTag
+    type: Tag
+    user_key: name
+  User:
+    attributes:
+    - label: ' username*'
+      name: username
+      search: true
+      sort: true
+    - name: email
+    - name: signup_date
+      type: DATE
+    - name: id
+    description: A class representing user details, including username, email, and
+      signup date.
+    info_list: A class representing user details, including username, email, and signup
+      date.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - user_id
+      name: CommentList
+      resource: Comment
+    - direction: tomany
+      fks:
+      - user_id
+      name: HistoryList
+      resource: History
+    - direction: tomany
+      fks:
+      - user_id
+      name: PlaylistList
+      resource: Playlist
+    - direction: tomany
+      fks:
+      - user_id
+      name: ReactionList
+      resource: Reaction
+    - direction: tomany
+      fks:
+      - subscribed_to_id
+      name: SubscriptionList
+      resource: Subscription
+    - direction: tomany
+      fks:
+      - subscriber_id
+      name: subscriberSubscriptionList
+      resource: Subscription
+    - direction: tomany
+      fks:
+      - user_id
+      name: VideoList
+      resource: Video
+    type: User
+    user_key: username
+  Video:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: category_id
+    - name: user_id
+    - name: title
+    - name: duration
+    - name: creation_date
+      type: DATE
+    description: A class representing video details including title, duration, creation
+      date, user, and category.
+    info_list: A class representing video details including title, duration, creation
+      date, user, and category.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - video_id
+      name: CommentList
+      resource: Comment
+    - direction: tomany
+      fks:
+      - video_id
+      name: HistoryList
+      resource: History
+    - direction: tomany
+      fks:
+      - video_id
+      name: PlaylistVideoList
+      resource: PlaylistVideo
+    - direction: tomany
+      fks:
+      - video_id
+      name: ReactionList
+      resource: Reaction
+    - direction: tomany
+      fks:
+      - video_id
+      name: ResolutionList
+      resource: Resolution
+    - direction: tomany
+      fks:
+      - video_id
+      name: VideoTagList
+      resource: VideoTag
+    - direction: toone
+      fks:
+      - category_id
+      name: category
+      resource: Category
+    - direction: toone
+      fks:
+      - user_id
+      name: user
+      resource: User
+    type: Video
+    user_key: id
+  VideoTag:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: tag_id
+    - name: video_id
+    description: A class representing the association between videos and tags.
+    info_list: A class representing the association between videos and tags.
+    tab_groups:
+    - direction: toone
+      fks:
+      - tag_id
+      name: tag
+      resource: Tag
+    - direction: toone
+      fks:
+      - video_id
+      name: video
+      resource: Video
+    type: VideoTag
+    user_key: id
+settings:
+  HomeJS: /admin-app/home.js
+  max_list_columns: 8
+  style_guide:
+    applicationLocales:
+    - en
+    - es
+    currency_symbol: $
+    currency_symbol_position: left
+    date_format: LL
+    decimal_max: '1000000000'
+    decimal_min: '2'
+    decimal_separator: .
+    detail_mode: tab
+    edit_on_mode: dblclick
+    exclude_listpicker: false
+    include_translation: 'false'
+    keycloak_client_id: alsclient
+    keycloak_realm: kcals
+    keycloak_url: http://localhost:8080
+    locale: en
+    max_decimal_digits: '4'
+    min_decimal_digits: '2'
+    new_mode: dialog
+    pick_style: list
+    row_height: small,
+    serviceType: JSONAPI
+    startSessionPath: /auth/login
+    style: light
+    thousand_separator: ','
+    use_keycloak: 'false'

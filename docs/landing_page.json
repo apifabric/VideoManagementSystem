@@ -1,0 +1,164 @@
+{
+    "name": "API para Videos de IA Autom\u00e1ticos",
+    "logo": {
+        "Type": "Logo",
+        "name": "Logo Image",
+        "description": "A sleek, modern logo symbolizing AI and video technology."
+    },
+    "sections": [
+        {
+            "title": "Transform Your Content with AI",
+            "subtitle": "Effortlessly Create High-Quality Videos in Minutes",
+            "name": "hero-section",
+            "label": "Home",
+            "content": "Welcome to *API para Videos de IA Autom\u00e1ticos*, where cutting-edge AI technology meets seamless video creation. Our platform empowers you to transform your content into engaging video narratives with unmatched simplicity.",
+            "order": 1,
+            "Type": "Hero",
+            "images": [
+                {
+                    "Type": "Hero",
+                    "name": "Hero Image",
+                    "description": "An inspiring view of creators using AI-powered tools to produce videos."
+                }
+            ]
+        },
+        {
+            "title": "Who We Are",
+            "subtitle": "Innovating Video Creation",
+            "name": "about-section",
+            "label": "About",
+            "content": "At *API para Videos de IA Autom\u00e1ticos,* we are pioneers in utilizing artificial intelligence to streamline video production. Our mission is to democratize video creation, enabling everyone from small businesses to large enterprises to produce high-quality videos without the traditional hassles. \n\nCrafted by a team of tech enthusiasts and video experts, our platform seamlessly integrates into your creative process.",
+            "order": 2,
+            "Type": "About",
+            "images": [
+                {
+                    "Type": "Background",
+                    "name": "About Background",
+                    "description": "A team collaborating on video innovation projects."
+                }
+            ]
+        },
+        {
+            "title": "Our Services",
+            "subtitle": "Automate, Enhance, Create",
+            "name": "services-section",
+            "label": "Services",
+            "content": "- **AI Script Translation:** Translate your scripts into video-ready formats instantly.  \n- **Voice-Over Integration:** Choose from a wide range of AI-generated voices.  \n- **Video Editing and Effects:** Transform your script into a beautiful video with AI-powered editing tools.  \n- **Customizable Templates:** Select from a library of templates tailored to your industry needs.  \n- **Automated Publishing:** Distribute your videos across platforms in one go.",
+            "order": 3,
+            "Type": "Services",
+            "images": [
+                {
+                    "Type": "Infographic",
+                    "name": "Service Features Infographic",
+                    "description": "A graphic detailing the various services offered by the platform."
+                }
+            ]
+        },
+        {
+            "title": "Seamless and Intuitive",
+            "subtitle": "Your Pathway to Video Excellence",
+            "name": "cta-section",
+            "label": "Get Started",
+            "content": "Ready to revolutionize your content strategy? Sign up today and leverage the power of AI-creativity with *API para Videos de IA Autom\u00e1ticos*. Bring your vision to life effortlessly.\n\n[Start Your Free Trial](#)",
+            "order": 4,
+            "Type": "CallToAction",
+            "images": [
+                {
+                    "Type": "CallToAction",
+                    "name": "Call To Action Graphic",
+                    "description": "Graphic encouraging users to start their free trial."
+                }
+            ]
+        },
+        {
+            "title": "Pricing Plans",
+            "subtitle": "Flexible Solutions for Every Need",
+            "name": "pricing-section",
+            "label": "Pricing",
+            "content": "Choose a plan that suits your needs:\n\n**Starter Plan:** \n- Up to 5 videos per month  \n- Basic templates and tools  \n\n**Pro Plan:** \n- Up to 20 videos per month  \n- Advanced editing features  \n- Priority support  \n\n**Enterprise Plan:** \n- Unlimited videos  \n- Custom solutions and integrations  \n- Dedicated account manager.",
+            "order": 5,
+            "Type": "Pricing",
+            "images": [
+                {
+                    "Type": "Thumbnail",
+                    "name": "Pricing Thumbnail",
+                    "description": "A small preview image of the pricing infographic."
+                }
+            ]
+        },
+        {
+            "title": "Testimonials",
+            "subtitle": "Hear from Our Clients",
+            "name": "testimonials-section",
+            "label": "Testimonials",
+            "content": "\"Using the *API para Videos de IA Autom\u00e1ticos* has transformed our content creation process. What used to take weeks now takes mere minutes!\" \u2014 *Alexa T.*\n\n\"With their AI technology, we have enhanced our video quality and engagement tenfold!\" \u2014 *Michael R.*",
+            "order": 6,
+            "Type": "Testimonials",
+            "images": [
+                {
+                    "Type": "Testimonial",
+                    "name": "Client Testimonial Image",
+                    "description": "A photo of a happy customer sharing their experience."
+                }
+            ]
+        },
+        {
+            "title": "Meet the Team",
+            "subtitle": "The Innovators Behind the Scenes",
+            "name": "team-section",
+            "label": "Team",
+            "content": "Meet the creative geniuses powering our AI video platform:\n\n- **Emma Johnson** - Lead AI Engineer\n- **Carlos Vasquez** - Head of User Experience\n- **Sara Li** - Chief Marketing Officer",
+            "order": 7,
+            "Type": "Team",
+            "images": [
+                {
+                    "Type": "Headshot",
+                    "name": "Emma Johnson Profile Picture",
+                    "description": "Emma Johnson, Lead AI Engineer"
+                },
+                {
+                    "Type": "Headshot",
+                    "name": "Carlos Vasquez Profile Picture",
+                    "description": "Carlos Vasquez, Head of UX"
+                },
+                {
+                    "Type": "Headshot",
+                    "name": "Sara Li Profile Picture",
+                    "description": "Sara Li, CMO"
+                }
+            ]
+        },
+        {
+            "title": "Frequently Asked Questions",
+            "subtitle": "We've Got Answers",
+            "name": "faq-section",
+            "label": "FAQ",
+            "content": "**Q: How does the AI create videos?**\n\nA: Our AI processes your scripts and inputs, transforming them into dynamic videos through sophisticated algorithms.\n\n**Q: What types of content work best?**\n\nA: Our platform excels with a wide range of content, from corporate presentations to social media campaigns.",
+            "order": 8,
+            "Type": "FAQ",
+            "images": [
+                {
+                    "Type": "Icon",
+                    "name": "FAQ Icon",
+                    "description": "A graphic element symbolizing a question and answer dialogue."
+                }
+            ]
+        },
+        {
+            "title": "Our Gallery",
+            "subtitle": "Showcasing Creativity",
+            "name": "gallery-section",
+            "label": "Gallery",
+            "content": "Explore our library of video projects, examples, and inspiration from various industries to see how others are using our service to create impactful videos.",
+            "order": 9,
+            "Type": "Gallery",
+            "images": [
+                {
+                    "Type": "Gallery",
+                    "name": "Gallery Image 1",
+                    "description": "A collection of video thumbnails representing diverse projects."
+                }
+            ]
+        }
+    ]
+}

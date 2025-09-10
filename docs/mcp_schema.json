@@ -1,0 +1,268 @@
+{
+    "tool_type": "json-api",
+    "schema_version": "1.0",
+    "base_url": "http://localhost:5656/api",
+    "description": "API Logic Project: VideoManagementSystem",
+    "resources": [
+        {
+            "name": "Category",
+            "path": "/Category",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "name",
+                "description"
+            ],
+            "filterable": [
+                "id",
+                "name",
+                "description"
+            ]
+        },
+        {
+            "name": "Comment",
+            "path": "/Comment",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "content",
+                "timestamp",
+                "user_id",
+                "video_id"
+            ],
+            "filterable": [
+                "id",
+                "content",
+                "timestamp",
+                "user_id",
+                "video_id"
+            ]
+        },
+        {
+            "name": "User",
+            "path": "/User",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "username",
+                "email",
+                "signup_date"
+            ],
+            "filterable": [
+                "id",
+                "username",
+                "email",
+                "signup_date"
+            ]
+        },
+        {
+            "name": "Video",
+            "path": "/Video",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "title",
+                "duration",
+                "creation_date",
+                "user_id",
+                "category_id"
+            ],
+            "filterable": [
+                "id",
+                "title",
+                "duration",
+                "creation_date",
+                "user_id",
+                "category_id"
+            ]
+        },
+        {
+            "name": "History",
+            "path": "/History",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "user_id",
+                "video_id",
+                "last_watched"
+            ],
+            "filterable": [
+                "id",
+                "user_id",
+                "video_id",
+                "last_watched"
+            ]
+        },
+        {
+            "name": "Playlist",
+            "path": "/Playlist",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "name",
+                "creation_date",
+                "user_id"
+            ],
+            "filterable": [
+                "id",
+                "name",
+                "creation_date",
+                "user_id"
+            ]
+        },
+        {
+            "name": "PlaylistVideo",
+            "path": "/PlaylistVideo",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "playlist_id",
+                "video_id"
+            ],
+            "filterable": [
+                "id",
+                "playlist_id",
+                "video_id"
+            ]
+        },
+        {
+            "name": "Reaction",
+            "path": "/Reaction",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "Type",
+                "timestamp",
+                "user_id",
+                "video_id"
+            ],
+            "filterable": [
+                "id",
+                "Type",
+                "timestamp",
+                "user_id",
+                "video_id"
+            ]
+        },
+        {
+            "name": "Resolution",
+            "path": "/Resolution",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "video_id",
+                "quality"
+            ],
+            "filterable": [
+                "id",
+                "video_id",
+                "quality"
+            ]
+        },
+        {
+            "name": "Subscription",
+            "path": "/Subscription",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "subscriber_id",
+                "subscribed_to_id",
+                "subscribe_date"
+            ],
+            "filterable": [
+                "id",
+                "subscriber_id",
+                "subscribed_to_id",
+                "subscribe_date"
+            ]
+        },
+        {
+            "name": "Tag",
+            "path": "/Tag",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "name"
+            ],
+            "filterable": [
+                "id",
+                "name"
+            ]
+        },
+        {
+            "name": "VideoTag",
+            "path": "/VideoTag",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "video_id",
+                "tag_id"
+            ],
+            "filterable": [
+                "id",
+                "video_id",
+                "tag_id"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,122 @@
+// Copy this text, paste to https://dbdiagram.io/d
+// Or, https://databasediagram.com/app
+// Or, view in VSCode with extension: "DBML Live Preview"
+
+Project DBML {
+  Note: '''
+Category: A class representing a category, including name and description.
+Comment: A class representing user comments on videos.
+User: A class representing user details, including username, email, and signup date.
+Video: A class representing video details including title, duration, creation date, user, and category.
+History: A class representing the watch history of users.
+Playlist: A class representing user-created playlists.
+PlaylistVideo: A class representing the association of videos within playlists.
+Reaction: A class representing user reactions to videos (like, dislike).
+Resolution: A class representing available resolutions for a video.
+Subscription: A class representing the relationship wherein users subscribe to other users.
+Tag: A class representing tags that can be associated with videos.
+VideoTag: A class representing the association between videos and tags.
+'''
+}
+
+Table Category {
+    id INTEGER [primary key]
+    name VARCHAR 
+    description VARCHAR 
+    }
+
+Table Comment {
+    id INTEGER [primary key]
+    content VARCHAR 
+    timestamp DATETIME 
+    user_id INTEGER 
+    video_id INTEGER 
+    }
+
+Table User {
+    id INTEGER [primary key]
+    username VARCHAR 
+    email VARCHAR 
+    signup_date DATE 
+    }
+
+Table Video {
+    id INTEGER [primary key]
+    title VARCHAR 
+    duration INTEGER 
+    creation_date DATE 
+    user_id INTEGER 
+    category_id INTEGER 
+    }
+
+Table History {
+    id INTEGER [primary key]
+    user_id INTEGER 
+    video_id INTEGER 
+    last_watched DATETIME 
+    }
+
+Table Playlist {
+    id INTEGER [primary key]
+    name VARCHAR 
+    creation_date DATE 
+    user_id INTEGER 
+    }
+
+Table PlaylistVideo {
+    id INTEGER [primary key]
+    playlist_id INTEGER 
+    video_id INTEGER 
+    }
+
+Table Reaction {
+    id INTEGER [primary key]
+    Type VARCHAR 
+    timestamp DATETIME 
+    user_id INTEGER 
+    video_id INTEGER 
+    }
+
+Table Resolution {
+    id INTEGER [primary key]
+    video_id INTEGER 
+    quality VARCHAR 
+    }
+
+Table Subscription {
+    id INTEGER [primary key]
+    subscriber_id INTEGER 
+    subscribed_to_id INTEGER 
+    subscribe_date DATE 
+    }
+
+Table Tag {
+    id INTEGER [primary key]
+    name VARCHAR 
+    }
+
+Table VideoTag {
+    id INTEGER [primary key]
+    video_id INTEGER 
+    tag_id INTEGER 
+    }
+
+
+
+// Relationships
+    Ref: Comment.(user_id) < User.(id)
+    Ref: Comment.(video_id) < Video.(id)
+    Ref: Video.(category_id) < Category.(id)
+    Ref: Video.(user_id) < User.(id)
+    Ref: History.(user_id) < User.(id)
+    Ref: History.(video_id) < Video.(id)
+    Ref: Playlist.(user_id) < User.(id)
+    Ref: PlaylistVideo.(playlist_id) < Playlist.(id)
+    Ref: PlaylistVideo.(video_id) < Video.(id)
+    Ref: Reaction.(user_id) < User.(id)
+    Ref: Reaction.(video_id) < Video.(id)
+    Ref: Resolution.(video_id) < Video.(id)
+    Ref: Subscription.(subscribed_to_id) < User.(id)
+    Ref: Subscription.(subscriber_id) < User.(id)
+    Ref: VideoTag.(tag_id) < Tag.(id)
+    Ref: VideoTag.(video_id) < Video.(id)

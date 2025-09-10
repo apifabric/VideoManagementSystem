@@ -1,0 +1,3 @@
+API para poder crear videos de IA automaticos
+.
+Create at least 12 tables (models)
